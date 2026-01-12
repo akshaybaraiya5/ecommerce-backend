@@ -62,8 +62,10 @@ const upload = multer({
 // MongoDB Connection - FIXED (removed deprecated options)
 const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGODB_URI);
-    console.log('MongoDB connected');
+    await mongoose.connect(process.env.MONGODB_URI, {
+    serverSelectionTimeoutMS: 30000, // wait longer for server
+   connectTimeoutMS: 30000,
+});
   } catch (err) {
     console.error('MongoDB connection error:', err);
     setTimeout(connectDB, 5000);
